@@ -1,5 +1,13 @@
 # OPT-004 evidence and remaining acceptance work
 
+Offline implementation update, 2026-12-02: the
+[capability refresh and drift checker](opt-004-capability-refresh.md) records
+Codex `0.167.0-alpha.4.1` alongside the historical pin. Repeatable captures now
+retain referenced definitions and expose exact schema differences; stale binary
+or schema identity fails the check. This advances O1 maintenance only. Runtime
+permissions, usage/lifecycle bindings and cross-host qualification remain open;
+native stages stay disabled and no live attempts were launched.
+
 Further offline implementation, 2026-11-03: O3 now adds
 [continuous stdio capture, durable mock stages and a bounded Codex observer](opt-004-collection.md).
 Stages consume slots before launch, retain partial attempts and stop on integrity

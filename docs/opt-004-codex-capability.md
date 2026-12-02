@@ -1,5 +1,9 @@
 # OPT-004 Codex capability record — 2026-11-02
 
+Historical record. The [December 2 refresh](opt-004-capability-refresh.md) adds a
+separate current binary/schema inventory and repeatable drift checks. The dated
+findings below and original JSON pin are preserved for the older version.
+
 Status: **offline inventory, not a qualified live adapter**. This record belongs
 to O1 of the [completion plan](opt-004-completion-plan.md). No app-server was
 initialized, thread started, model queried, fixture hook executed or permission
