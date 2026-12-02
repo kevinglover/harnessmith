@@ -1,0 +1,203 @@
+{
+  "after_identity": {
+    "binary_sha256": "7cb8700a47be3c81bb3c5efbf2d2adc716ce3db4806e9dc992f2925f78b2b194",
+    "cli_version": "0.167.0-alpha.4.1",
+    "surface": "codex-app-server-stdio"
+  },
+  "before_identity": {
+    "binary_sha256": "a04752e4d46a4d89e53e6f61c59c5349a638c8ce172ffbf391fd482b4d902a4e",
+    "cli_version": "0.164.0-alpha.11.1",
+    "surface": "codex-app-server-stdio"
+  },
+  "binary_identity_equal": false,
+  "comparison_version": 1,
+  "exact_match": false,
+  "launch_authorized": false,
+  "limitation": "Exact identity/JSON comparison only. Old v1 excerpts omit referenced definitions; unchanged excerpts cannot clear whole-file drift or qualify runtime behavior.",
+  "runtime_qualified": false,
+  "schemas": [
+    {
+      "after_sha256": "051e5677d5731858655f0b9e245b0dbdaef03a2fc7844da8b22a78610a57f980",
+      "before_sha256": "503d09a12ae36fca152e044877d22e93b0094c2d08c3a53ed731f3c8cf33b9ce",
+      "excerpt_changes": [],
+      "file_hash_equal": false,
+      "reference_changes": null,
+      "reference_scope_comparable": false,
+      "schema_file": "ClientRequest.json"
+    },
+    {
+      "after_sha256": "799abbf1875b3e774d6da16f277032025a03d6717cba0e67fdd89446666d0610",
+      "before_sha256": "c9728280b8f3204fd729d0fb3d1ca7bb05b1150de26b3653f7163e6a9bd941e7",
+      "excerpt_changes": [],
+      "file_hash_equal": false,
+      "reference_changes": null,
+      "reference_scope_comparable": false,
+      "schema_file": "CommandExecutionRequestApprovalParams.json"
+    },
+    {
+      "after_sha256": "df09d283cc8fa8d52eb2499091bb69d082a40a7d45dce9441533cb4036ec0b74",
+      "before_sha256": "e21533d2f9bd7ad554f8aeb1f8ac3fac912668ff0a02ceed2c82bb32e55538a6",
+      "excerpt_changes": [],
+      "file_hash_equal": false,
+      "reference_changes": null,
+      "reference_scope_comparable": false,
+      "schema_file": "ServerNotification.json"
+    },
+    {
+      "after_sha256": "84fe84cb202d1036f764d32dfc87a1edba50f85172e2a3224a33796f979008bb",
+      "before_sha256": "3d7bc481f84dc042984a74420e65c5a8d3c423f37a91b7d5df2365c903a12ac6",
+      "excerpt_changes": [],
+      "file_hash_equal": false,
+      "reference_changes": null,
+      "reference_scope_comparable": false,
+      "schema_file": "ServerRequest.json"
+    },
+    {
+      "after_sha256": "79f69e20fcad493d17118a2c1d700ce606ae97341fed46a3155d048d24eb4146",
+      "before_sha256": "352c6523c3e1e74af1e792743deb813b3ec7f8a1d6d0b1cb23f313b6ff140cde",
+      "excerpt_changes": [
+        {
+          "after": "#/definitions/LegacyAppPathString",
+          "before": "#/definitions/AbsolutePathBuf",
+          "kind": "changed",
+          "pointer": "/~1definitions~1HookRunSummary/properties/sourcePath/$ref"
+        }
+      ],
+      "file_hash_equal": false,
+      "reference_changes": null,
+      "reference_scope_comparable": false,
+      "schema_file": "v2/HookStartedNotification.json"
+    },
+    {
+      "after_sha256": "d11084bd4bfa50f747e880ab9a08eb8e8073c67d67c79907f4cff090db7b48f4",
+      "before_sha256": "d11084bd4bfa50f747e880ab9a08eb8e8073c67d67c79907f4cff090db7b48f4",
+      "excerpt_changes": [],
+      "file_hash_equal": true,
+      "reference_changes": null,
+      "reference_scope_comparable": false,
+      "schema_file": "v2/SkillsListResponse.json"
+    },
+    {
+      "after_sha256": "684b20adf20213a9fcbca31b59108feadcd5a8b693c16431c20d701049df3737",
+      "before_sha256": "684b20adf20213a9fcbca31b59108feadcd5a8b693c16431c20d701049df3737",
+      "excerpt_changes": [],
+      "file_hash_equal": true,
+      "reference_changes": null,
+      "reference_scope_comparable": false,
+      "schema_file": "v2/ThreadCompactStartParams.json"
+    },
+    {
+      "after_sha256": "3d54a6a901bf02b5f4823a7efb7775951061003823590329fb157ac8b4a8c8de",
+      "before_sha256": "26bc58f7311daf934ca957d61c4642ac8386ec97ea337b6c9cf468a86f538e99",
+      "excerpt_changes": [],
+      "file_hash_equal": false,
+      "reference_changes": null,
+      "reference_scope_comparable": false,
+      "schema_file": "v2/ThreadForkResponse.json"
+    },
+    {
+      "after_sha256": "9ab25f81ec27b83042c469fd031127c8eaf1a3ac8e2cdc53e76cb24f8e03ce28",
+      "before_sha256": "5b0c2a874019e396261a2deba639cd5fb211e534b45d7e4c726f0cb13689edb7",
+      "excerpt_changes": [],
+      "file_hash_equal": false,
+      "reference_changes": null,
+      "reference_scope_comparable": false,
+      "schema_file": "v2/ThreadResumeResponse.json"
+    },
+    {
+      "after_sha256": "5e0f512bcca5fbf3cfea9f13574928ad26e790d5bc765ea92cd024a7ac96f86e",
+      "before_sha256": "5e0f512bcca5fbf3cfea9f13574928ad26e790d5bc765ea92cd024a7ac96f86e",
+      "excerpt_changes": [],
+      "file_hash_equal": true,
+      "reference_changes": null,
+      "reference_scope_comparable": false,
+      "schema_file": "v2/ThreadSettingsUpdatedNotification.json"
+    },
+    {
+      "after_sha256": "d98f3ee79c052e04fda92f60028249e6685389a017bf190b6c2c418d06533375",
+      "before_sha256": "41018fddb542a8443654fdbd6acce52c51318251cc1ccbf918999354e35f60f7",
+      "excerpt_changes": [],
+      "file_hash_equal": false,
+      "reference_changes": null,
+      "reference_scope_comparable": false,
+      "schema_file": "v2/ThreadStartResponse.json"
+    },
+    {
+      "after_sha256": "aba4f6c7e4a19b2b842c08ee793b57000c07dafd57b922ad0d8e7c76609108c2",
+      "before_sha256": "aba4f6c7e4a19b2b842c08ee793b57000c07dafd57b922ad0d8e7c76609108c2",
+      "excerpt_changes": [],
+      "file_hash_equal": true,
+      "reference_changes": null,
+      "reference_scope_comparable": false,
+      "schema_file": "v2/ThreadTokenUsageUpdatedNotification.json"
+    },
+    {
+      "after_sha256": "6dff382dae73d1dbc58406ed045605f647e7a49660e2540fbd2c6c24d60c5f2b",
+      "before_sha256": "6dff382dae73d1dbc58406ed045605f647e7a49660e2540fbd2c6c24d60c5f2b",
+      "excerpt_changes": [],
+      "file_hash_equal": true,
+      "reference_changes": null,
+      "reference_scope_comparable": false,
+      "schema_file": "v2/TurnInterruptParams.json"
+    },
+    {
+      "after_sha256": "d13cb408b906669e8d3e8694b42148a75180d4dcd0eeac6867271add8dfa1864",
+      "before_sha256": "f671d01c24995e99fcc110862ff3251c26d334fba212c7dc12857fb939506e47",
+      "excerpt_changes": [
+        {
+          "after": [
+            {
+              "properties": {
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url"
+              ],
+              "title": "UrlUserInput",
+              "type": "object"
+            },
+            {
+              "properties": {
+                "fileId": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "fileId"
+              ],
+              "title": "FileIdUserInput",
+              "type": "object"
+            }
+          ],
+          "kind": "added",
+          "pointer": "/~1definitions~1UserInput/oneOf/3/anyOf"
+        },
+        {
+          "before": {
+            "type": "string"
+          },
+          "kind": "removed",
+          "pointer": "/~1definitions~1UserInput/oneOf/3/properties/url"
+        },
+        {
+          "after": [
+            "type"
+          ],
+          "before": [
+            "type",
+            "url"
+          ],
+          "kind": "changed",
+          "pointer": "/~1definitions~1UserInput/oneOf/3/required"
+        }
+      ],
+      "file_hash_equal": false,
+      "reference_changes": null,
+      "reference_scope_comparable": false,
+      "schema_file": "v2/TurnStartParams.json"
+    }
+  ],
+  "selection_scope_equal": true
+}
