@@ -88,6 +88,8 @@ existing resource.
 - [Recipes](docs/recipes.md)
 - [Diagnostics](docs/diagnostics.md)
 - [Verification and evaluation](docs/evaluation.md)
+- [Offline Codex capability checks](docs/opt-004-capability-refresh.md)
+- [Codex permission and usage evidence](docs/opt-004-codex-evidence.md)
 - [Safety model](docs/safety-model.md)
 - [Adding an adapter](docs/adding-an-adapter.md)
 - [Roadmap](docs/roadmap.md)

@@ -22,6 +22,16 @@ published.
 
 ### Added
 
+- Offline Codex permission/usage evidence inspection for new, pinned journals.
+  Retains host-reported policies, conservative transition findings and fresh
+  cumulative counter windows without inventing effective grants, zero-valued
+  missing counters or native qualification. See the
+  [December 8 evidence binding](docs/opt-004-codex-evidence.md).
+- Offline Codex capability capture, drift checks and exact schema comparisons
+  through `python -m harnessmith.codex_capability`. New snapshots retain
+  transitive schema references, preserve historical records and reject stale
+  binary/schema identity without initializing a model session. See the
+  [December 2 capability refresh](docs/opt-004-capability-refresh.md).
 - The subsequently approved [v11 Luna low append result](docs/workflow-fidelity-v11-results.md):
   one completed session with no retry, replacement, expansion or extra judge.
   Content, formatting, references, exact prefix and separate readback pass; the
