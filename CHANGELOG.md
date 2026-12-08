@@ -22,6 +22,11 @@ published.
 
 ### Added
 
+- Offline Codex permission/usage evidence inspection for new, pinned journals.
+  Retains host-reported policies, conservative transition findings and fresh
+  cumulative counter windows without inventing effective grants, zero-valued
+  missing counters or native qualification. See the
+  [December 8 evidence binding](docs/opt-004-codex-evidence.md).
 - Offline Codex capability capture, drift checks and exact schema comparisons
   through `python -m harnessmith.codex_capability`. New snapshots retain
   transitive schema references, preserve historical records and reject stale

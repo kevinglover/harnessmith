@@ -297,6 +297,15 @@ preparation, provider session, hook, historical normalization or score calculati
 The next implementation deliverable is **O1–O2: a capability inventory and exact
 prospective contracts**, followed by stage-specific offline qualification.
 
+## S1 implementation update — 2026-12-08
+
+The [permission/usage evidence binding](opt-004-codex-evidence.md) adds a pinned,
+read-only inspector for new protocol journals. Reported permissions and observed
+counter windows now retain causal/raw provenance, with conservative transition
+and accounting findings. This does not resolve effective permission enforcement
+or qualify fresh/resume/fork/compaction native accounting. O3 advances offline;
+S1 and later stages remain open. Historical checkpoints below remain unchanged.
+
 ## S1 implementation checkpoint — 2026-11-02
 
 The subsequent request to work on this plan begins its offline implementation.

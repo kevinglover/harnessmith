@@ -1,5 +1,15 @@
 # OPT-004 evidence and remaining acceptance work
 
+Offline implementation update, 2026-12-08: the additive
+[Codex permission/usage binding](opt-004-codex-evidence.md) retains host-reported
+policy observations, flags changes and attributes fresh-thread cumulative counter
+windows to acknowledged turns. It preserves null counters and raw/baseline
+provenance and rejects unsupported lifecycle work. The installed protocol's
+legacy sandbox/profile summary does not resolve effective permissions, so no
+`permission.snapshot` or qualified runtime totals are fabricated. This advances
+O3 offline evidence preparation; S1/O3 remain incomplete and native stages remain
+disabled. No live sessions, historical regrades or permission probes were run.
+
 Offline implementation update, 2026-12-02: the
 [capability refresh and drift checker](opt-004-capability-refresh.md) records
 Codex `0.167.0-alpha.4.1` alongside the historical pin. Repeatable captures now
