@@ -323,8 +323,11 @@ class CodexEvidence:
                         {k: (0 if previous is None else None) for k in COUNTERS})
             samples = state["samples"]
             final = samples[-1]["counters"] if samples else {k: None for k in COUNTERS}
-            delta = {k: end - start if (end := final[k]) is not None and (start := baseline[k]) is not None
-                     else None for k in COUNTERS}
+            delta = {}
+            for k in COUNTERS:
+                final_value, baseline_value = final[k], baseline[k]
+                delta[k] = (final_value - baseline_value
+                            if final_value is not None and baseline_value is not None else None)
             try:
                 if any(v is not None and v < 0 for v in delta.values()):
                     raise ValueError("negative counter delta")
