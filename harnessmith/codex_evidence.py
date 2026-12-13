@@ -366,8 +366,9 @@ def inspect_attempt(directory, capability):
         raise ValueError("capture integrity incomplete: " + "; ".join(recovered["findings"]))
     records = recovered["records"]
     if (sum(r["kind"] == "attempt.finished" for r in records) != 1
-            or any(r["kind"] in {"transport.start_failed", "transport.truncated", "capture.error",
-                                 "snapshot.error"} for r in records)):
+            or any(r["kind"] in {"transport.start_failed", "transport.truncated",
+                                 "transport.cleanup_error", "transport.cleanup_failed",
+                                 "capture.error", "snapshot.error"} for r in records)):
         raise ValueError("capture contains contradictory terminal or error records")
     manifest = json.loads((directory / records[0]["data"]["manifest_ref"]).read_bytes())
     if manifest.get("evidence_binding") != INSTRUMENTATION:

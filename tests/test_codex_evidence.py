@@ -386,7 +386,8 @@ class EvidenceTests(unittest.TestCase):
     def test_terminal_errors_and_multiple_completions_cannot_be_repaired(self):
         self.complete()
         with tempfile.TemporaryDirectory() as temp:
-            for kind in ('capture.error', 'transport.truncated', 'attempt.finished'):
+            for kind in ('capture.error', 'transport.truncated', 'transport.cleanup_error',
+                         'transport.cleanup_failed', 'attempt.finished'):
                 path = Path(temp) / kind
                 journal = self.journal(path, finish=False)
                 journal.append(kind, {'status': 'incomplete'})
