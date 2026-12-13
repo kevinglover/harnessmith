@@ -149,7 +149,10 @@ class StdioCapture:
             except queue.Empty:
                 if self.stdout_done.is_set():
                     self._check()
-                    raise EOFError("host stdout closed before requested boundary")
+                    try:
+                        return self.frames.get_nowait()
+                    except queue.Empty:
+                        raise EOFError("host stdout closed before requested boundary")
 
     def close(self):
         if self.closed:

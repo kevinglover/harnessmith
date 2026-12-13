@@ -179,6 +179,8 @@ class CodexObserver:
                         if state["started"] is not None:
                             raise ValueError("declined command already executed")
                     elif item["status"] in {"completed", "failed"} and type(item.get("exitCode")) is int:
+                        if item["status"] == "failed" and item["exitCode"] == 0:
+                            raise ValueError("failed command contradicts zero exit code")
                         if state["started"] is None:
                             state["started"] = self._start(emit, state, thread, turn, identity)
                         output = item.get("aggregatedOutput")

@@ -402,6 +402,8 @@ def integrity_findings(trajectory: NativeTrajectory) -> Tuple[IntegrityFinding, 
             cid = str(data["compaction_id"])
             if cid in compactions:
                 flag("compaction-lifecycle", eid, "duplicate compaction ID")
+            if tid not in permissions or tid in permission_refresh:
+                flag("permission-missing", eid, "effective permissions absent before work")
             compactions[cid] = event
         elif kind == "compaction.completed":
             cid = str(data["compaction_id"])

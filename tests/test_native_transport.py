@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 from pathlib import Path
+import queue
 import sys
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 
 from harnessmith.native_capture import AttemptJournal, recover_attempt
 from harnessmith.native_transport import StdioCapture
@@ -69,6 +71,19 @@ class TransportTests(unittest.TestCase):
             with self.start("import os; os.write(1,b'{\"id\":1}')") as client:
                 client.receive()
         self.assertTrue(any(r["kind"] == "transport.truncated" for r in self.rows()))
+
+    def test_final_frame_enqueued_between_timeout_and_stdout_done_check(self):
+        with self.start("import os; os.write(1,b'{\"id\":1}\\n')") as client:
+            self.assertTrue(client.stdout_done.wait(1))
+            get = client.frames.get
+            def timeout_once(*args, **kwargs):
+                if kwargs.get("block") is False:
+                    return get(*args, **kwargs)
+                raise queue.Empty
+            with patch.object(client.frames, "get", side_effect=timeout_once):
+                self.assertEqual(1, client.receive().message()["id"])
+            with self.assertRaises(EOFError):
+                client.receive()
 
     def test_no_newline_stream_is_bounded_but_retained(self):
         with self.assertRaises(ValueError):

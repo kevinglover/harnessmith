@@ -89,6 +89,14 @@ class CodexObserverTests(unittest.TestCase):
         self.assertIn('read.observed', kinds)
         self.assertNotIn('invocation.observed', kinds)
 
+    def test_failed_command_with_zero_exit_cannot_prove_read(self):
+        self.begin()
+        self.command('started')
+        with self.assertRaisesRegex(ValueError, 'failed command contradicts'):
+            self.command('completed', status='failed', exitCode=0)
+        self.assertFalse(any(e['kind'] in {'action.completed', 'read.observed', 'invocation.observed'}
+                             for e in self.events))
+
     def test_latest_cumulative_usage_once_without_last_double_count(self):
         self.begin()
         self.usage(10)

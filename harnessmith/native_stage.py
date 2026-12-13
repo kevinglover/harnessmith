@@ -211,8 +211,9 @@ def _collect(directory, manifest, attempt, observer_factory, remaining):
         journal.append("normalization.finalized", {"blob_ref": _blob(journal, usage)})
         if not isinstance(usage, list) or any(u["raw_ref"] not in captured for u in usage):
             raise ValueError("final usage lacks captured backing")
-        trace["usage"].extend(usage)
-        parse_trajectory(trace)
+        candidate = dict(trace, usage=trace["usage"] + usage)
+        parse_trajectory(candidate)
+        trace.update(candidate)
         if time.monotonic() >= stop:
             raise TimeoutError("attempt deadline exceeded during cleanup/normalization")
         trace["capture_status"] = "complete"

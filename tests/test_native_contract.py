@@ -327,6 +327,32 @@ class NativeContractTests(unittest.TestCase):
         value["events"].insert(8, snapshot)
         self.assertEqual(set(), codes(value))
 
+    def test_compaction_requires_current_permissions(self):
+        value = fixture()
+        value["events"] += [
+            event("compaction.started", "compact-1", dict(compaction_id="c1", trigger="automatic")),
+            event("compaction.completed", "compact-end-1", {"compaction_id": "c1"}, cause="compact-1"),
+        ]
+        value["usage"][0]["work_ids"].append("compact-1")
+        self.assertEqual(set(), codes(value))
+
+        missing = copy.deepcopy(value)
+        del missing["events"][1]
+        self.assertTrue(any(f.code == "permission-missing" and f.record_id == "compact-1"
+                            for f in integrity_findings(parsed(missing))))
+        self.assertIsNone(usage_totals(parsed(missing)))
+
+        value["events"] += [
+            event("compaction.started", "compact-2", dict(compaction_id="c2", trigger="automatic")),
+            event("compaction.completed", "compact-end-2", {"compaction_id": "c2"}, cause="compact-2"),
+        ]
+        value["usage"][0]["work_ids"].append("compact-2")
+        self.assertTrue(any(f.code == "permission-missing" and f.record_id == "compact-2"
+                            for f in integrity_findings(parsed(value))))
+        self.assertIsNone(usage_totals(parsed(value)))
+        value["events"].insert(-2, permissions("refreshed"))
+        self.assertEqual(set(), codes(value))
+
     def test_read_requires_completed_action_and_exact_blob_identity(self):
         value = self.approval_fixture()
         read = event("read.observed", "read", dict(action_id="a1", path="workspace/allowed.txt",

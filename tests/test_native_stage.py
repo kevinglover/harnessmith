@@ -32,6 +32,15 @@ class SyntheticObserver:
         return []
 
 
+class MalformedFinalUsageObserver(SyntheticObserver):
+    def observe(self, direction, message, reference, elapsed):
+        self.reference = reference
+        return super().observe(direction, message, reference, elapsed)
+
+    def finish(self):
+        return [{"raw_ref": self.reference}]
+
+
 def fixture():
     def event(kind, identity, sequence, data, turn=None, cause=None):
         return dict(kind=kind, event_id=identity, sequence=sequence, elapsed_ms=0,
@@ -172,6 +181,18 @@ class StageTests(unittest.TestCase):
         rows = recover_attempt(self.destination / "first")["records"]
         self.assertTrue(any(r["kind"] == "transport.frame" for r in rows))
         self.assertEqual("incomplete", recover_attempt(self.destination)["status"])
+
+    def test_malformed_final_usage_retains_typed_partial_result(self):
+        with self.assertRaises(ValueError):
+            run_mock_stage(self.destination, self.manifest, MalformedFinalUsageObserver, enabled=True)
+        attempt = recover_attempt(self.destination / "first")
+        self.assertEqual("incomplete", attempt["status"])
+        rows = attempt["records"]
+        self.assertTrue(any(r["kind"] == "capture.error" for r in rows))
+        self.assertEqual("attempt.finished", rows[-1]["kind"])
+        result = json.loads((self.destination / "first" / rows[-1]["data"]["result_ref"]).read_bytes())
+        self.assertEqual("incomplete", result["trajectory"]["capture_status"])
+        self.assertEqual(1, len(result["trajectory"]["usage"]))
 
     def test_observed_ceiling_violation_retains_offending_trace(self):
         value = fixture()
