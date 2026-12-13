@@ -399,6 +399,8 @@ def integrity_findings(trajectory: NativeTrajectory) -> Tuple[IntegrityFinding, 
             if request is None or cause != request or request.turn_id != event.turn_id:
                 flag("interrupt-lifecycle", eid, "acknowledgment lacks matching interrupt request")
         elif kind == "compaction.started":
+            if tid not in permissions or tid in permission_refresh:
+                flag("permission-missing", eid, "effective permissions must be refreshed before compaction")
             cid = str(data["compaction_id"])
             if cid in compactions:
                 flag("compaction-lifecycle", eid, "duplicate compaction ID")
